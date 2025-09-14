@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <title>{% block title %}Welcome!{% endblock %}</title>
+        <link rel="icon" href="{{ asset('/assets/static/images/worldIcon.png')}}">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        
+        
+        <link rel="stylesheet" href="{{asset('/assets/css/output.css')}}">
+        {% block stylesheets %}
+        {% endblock %}
+
+        <script src="{{asset('/assets/js/anim.js')}}" defer></script>
+        {% block javascripts %}
+        {% endblock %}
+    </head>
+    <body>
+    <div class="bg-gray-200 mx-5 my-5 px-4 py-4 h-full rounded-lg">
+    <nav class="relative px-4 py-4 flex justify-between items-center">
+		<a class="text-3xl font-bold leading-none" href="{{path('app_main')}}">
+			<div class="flex flex-row items-center">
+				<img src="{{asset('/assets/static/images/worldIcon.png')}}" alt="logo">
+				<p class="p-3">Traducto</p>
+			</div>
+		</a>
+		<div class="lg:hidden">
+			<button class="navbar-burger flex items-center text-colorGreen p-3">
+				<svg class="block h-4 w-4 fill-current" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+					<title>Mobile menu</title>
+					<path d="M0 3h20v2H0V3zm0 6h20v2H0V9zm0 6h20v2H0v-2z"></path>
+				</svg>
+			</button>
+		</div>
+		<div class="flex justify-end lg:justify-center">
+			<ul class="hidden absolute top-1/2 left-1/2 transform -translate-y-1/2 -translate-x-1/2 lg:flex lg:mx-auto lg:items-center lg:w-auto lg:space-x-6">
+				{% if (app.user and app.user.isIsTraductor == 1) %}
+					<li><a class="text-colorGreen hover:text-gray-500" href="{{ path('projects_to_translate')}}">Translate</a></li>
+				{% endif %}
+				{% if (app.user) %}
+					<li><a class="text-colorGreen hover:text-gray-500" href="{{ path('show_my_projects')}}">My Projects</a></li>
+				{% endif %}
+				{% if app.user %}
+					<div class="flex items-center justify-between">
+						<div class="lg:inline-block lg:ml-auto lg:mr-3 py-2 px-6 bg-gray-50 text-sm rounded-xl">
+							<a href="{{ path('user_profile', {'username': app.user.userIdentifier}) }}" class="text-colorGreen">
+								{{ app.user.userIdentifier }}
+							</a>
+						</div>
+						{% if app.user.isIsTraductor == 1 %}
+							<div class="lg:inline-block lg:ml-auto lg:mr-3 py-2 px-6 bg-gray-50 text-sm rounded-xl">
+								<p class="text-colorGreen">
+									Translator
+								</p>
+							</div>
+						{% endif %}
+						<a
+							class="hidden lg:inline-block lg:ml-auto lg:mr-3 py-2 px-6 bg-gray-50 hover:bg-colorGreen hover:text-green-50 text-sm text-red-700 font-bold  rounded-xl transition duration-200"
+							href="{{ path('app_logout') }}"
+						>
+							Logout
+						</a>	
+					</div>
+				{% else %}
+			</ul>
+		</div>
+			<a class="hidden lg:inline-block lg:ml-auto lg:mr-3 py-2 px-6 bg-gray-50 hover:bg-colorGreen hover:text-green-50 text-sm text-colorGreen font-bold  rounded-xl transition duration-200" href="{{path('app_login')}}">Login</a>
+			<a class="hidden lg:inline-block py-2 px-6 bg-colorGreen hover:bg-green-50 text-sm text-white hover:text-colorGreen  font-bold rounded-xl transition duration-200" href="{{path('app_register')}}">Sign up</a>
+		{% endif %}
+	</nav>
+	<div class="navbar-menu relative z-50 hidden">
+		<div class="navbar-backdrop fixed inset-0 bg-gray-800 opacity-25"></div>
+		<nav class="fixed top-0 left-0 bottom-0 flex flex-col w-5/6 max-w-sm py-6 px-6 bg-white border-r overflow-y-auto">
+			<div class="flex items-center mb-8">
+				<a class="mr-auto text-3xl font-bold leading-none" href="{{path('app_main')}}">
+					<img src="{{asset('/assets/static/images/worldIcon.png')}}" alt="logo">
+				</a>
+				<button class="navbar-close">
+					<svg class="h-6 w-6 text-gray-400 cursor-pointer hover:text-gray-500" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+						<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+					</svg>
+				</button>
+			</div>
+			<div>
+				<ul>
+					{% if app.user and app.user.isIsTraductor == 1 %}
+						<li><a class="block p-4 text-sm font-semibold text-gray-400 hover:bg-blue-50 hover:text-blue-600 rounded" href="{{ path('projects_to_translate')}}">Translate</a></li>
+					{% endif %}	
+					{% if app.user %}
+						<li><a class="block p-4 text-sm font-semibold text-gray-400 hover:bg-blue-50 hover:text-blue-600 rounded" href="{{ path('show_my_projects')}}">My Projects</a></li>
+						<li><a class="block p-4 text-sm font-semibold text-gray-400 hover:bg-blue-50 hover:text-blue-600 rounded" href="{{ path('user_profile', {'username': app.user.userIdentifier}) }}">My Account</a></li>
+					{% endif %}					
+				</ul>
+			</div>
+			<div class="mt-auto">
+				{% if app.user %}
+					<div class="pt-6">
+						<a class="block px-4 py-3 mb-2 leading-loose text-xs text-center bg-colorGreen hover:bg-green-50  text-white hover:text-colorGreen  font-semibold rounded-xl">{{ app.user.userIdentifier }}</a>
+						<a class="block px-4 py-3 mb-3 leading-loose text-xs text-center font-semibold bg-gray-50 hover:bg-colorGreen hover:text-green-50 text-red-700 rounded-xl" href="{{ path('app_logout') }}">Logout</a>
+					</div>
+				{% else %}
+					<div class="pt-6">
+						<a class="block px-4 py-3 mb-3 leading-loose text-xs text-center font-semibold bg-gray-50 hover:bg-colorGreen hover:text-green-50 text-colorGreen rounded-xl" href="{{path('app_login')}}">Login</a>
+						<a class="block px-4 py-3 mb-2 leading-loose text-xs text-center bg-colorGreen hover:bg-green-50  text-white hover:text-colorGreen  font-semibold rounded-xl" href="{{path('app_register')}}">Sign Up</a>
+					</div>
+				{% endif %}
+			</div>
+		</nav>
+	</div>
+
+        {% block body %}{% endblock %}
+      
+      </div>
+    </body>
+</html>

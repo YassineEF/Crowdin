@@ -1,0 +1,64 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Project Details
+{% endblock %}
+
+{% block body %}
+	<p class="text-center text-3xl mb-8">Project "{{ project.getNameProject() }}"</p>
+
+	<div class="mb-8 flex flex-col lg:flex-row justify-between items-center">
+		<p class="text-xl pb-3 lg:pb-0">Language:
+			{{ project.getLanguage().getLanguage() }}
+			-
+			{{ project.getLanguage().getIsoCode() }}</p>
+
+        {% if app.user == project.getUser() %}
+            <div class="flex w-full lg:w-1/4 justify-between pb-3 lg:pb-0">
+                <a href="{{ path('project_dashboard', {'project_id': project.id }) }}" class="text-blue-500 hover:underline ml-4 text-xl">
+                    Dashboard
+                </a>
+                <a href="{{ path('add_source', {'project_id': project.id }) }}" class="text-blue-500 hover:underline ml-4 text-xl">
+                    Add Source
+                </a>
+            </div>
+        {% endif %}
+
+        {% include 'project/upload-csv.html.twig' %}
+	</div>
+
+    <div class="flex flex-wrap justify-center gap-4 w-full">
+        {% for source in sources %}
+            <div class="bg-white rounded-lg p-4 w-full sm:w-1/2 lg:w-1/4 overflow-hidden flex flex-col justify-between">
+                <div>
+                    <h3 class="text-xl font-semibold">{{ source.title }}</h3>
+                    <p class="h-32 overflow-hidden overflow-ellipsis">{{ source.content }}</p>
+                </div>
+                <div class="mt-3 flex justify-between">
+                    <a href="{{ path('show_source_translations', {'source_id': source.id}) }}" class="inline-block bg-colorGreen text-blue[600] py-2 px-2 rounded">
+                        See Source
+                    </a>
+                    {% if userId == project.getUser().id %}
+                        
+                        <a href="{{ path('block_source', {'source_id': source.id}) }}" class="inline-block bg-colorGreen text-white py-2 px-2 rounded">
+                         {% if source.isIsBlocked() == 0 %} Block Source  {% else %} Unlock Source {% endif %}
+                        </a>
+                      
+                        {# <a href="{{ path('block_source', {'source_id': source.id}) }}" class="inline-block bg-colorGreen text-white py-2 px-2 rounded">
+                            Unlock Source
+                        </a> #}
+
+                    {% endif %}
+                    {% if source.isIsBlocked() == 0 %}
+                        {% if app.user and app.user.isIstraductor %}
+                            <a href="{{ path('translate_source', {'source_id': source.id}) }}" class="inline-block bg-colorGreen text-white py-2 px-2 rounded">
+                                Translate Translations
+                            </a>
+                        {% endif %}
+                    {% endif %}
+
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+{% endblock %}

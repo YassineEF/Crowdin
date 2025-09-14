@@ -1,0 +1,9 @@
+<form action="{{ path('upload_csv', {'project_id': project.getId() }) }}" method="post" enctype="multipart/form-data">
+	<input type="file" name="file" accept=".csv" class="hidden" id="csvInput">
+	<label for="csvInput" class="px-4 py-2 bg-blue-500 text-white rounded-lg cursor-pointer">
+		Upload CSV
+	</label>
+	<button type="submit" class="px-4 py-2 bg-colorGreen rounded-lg ml-12">
+		Submit
+	</button>
+</form>

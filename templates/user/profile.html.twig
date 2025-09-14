@@ -1,0 +1,54 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Profile -
+	{{ user.username }}
+{% endblock %}
+
+{% block body %}
+	<div class="flex px-6 ml-12 justify-between w-1/2 mb-8">
+		<a href="{{ path('user_profile_edit') }}" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-700">
+			Edit Profile
+		</a>
+		<h2 class="text-3xl">{{ user.firstname }}
+			Profile</h2>
+	</div>
+
+	<div class="bg-white p-7 rounded-lg">
+		<div class="flex-col w-1/2 mb-3">
+			<p class="font-semibold text-xl">Name:</p>
+            <p class="text-gray-700 p-3">
+                {{ user.firstname }} {{ user.lastname }}
+            </p>
+		</div>
+
+		<div class="flex-col w-1/2 mb-3">
+			<p class="font-semibold text-xl">Email:</p>
+            <p class="text-gray-700 p-3">
+                {{ user.email }}
+            </p>
+		</div>
+
+		<div class="flex-col w-1/2 mb-3">
+			<p class="font-semibold text-xl">Description:</p>
+			<p class="text-gray-700 p-3">
+				{{ user.description }}
+			</p>
+		</div>
+
+		<div class="flex-col w-1/2 mb-3">
+			<p class="font-semibold text-xl">Languages:</p>
+			{% if userLanguages|length > 0 %}
+				{% for userLanguage in userLanguages %}
+					<p class="text-gray-700 p-3">
+						{{ userLanguage.getLanguage().getLanguage() }}
+					</p>
+				{% endfor %}
+			{% else %}
+				<p class="text-gray-700 p-3">
+					No languages.
+				</p>
+			{% endif %}
+		</div>
+
+	</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}
+	Add New Source
+{% endblock %}
+
+{% block body %}
+    <div class="bg-colorGreen p-7 rounded">
+        <div class="flex w-full mb-8 justify-center">
+            <h2 class="text-3xl">New Source - Project {{ project.getNameProject() }}</h2>
+        </div>
+        {{ form_start(form) }}
+            <form action="{{ path('add_source', {'project_id': project.id }) }}" method="POST" class="auto">
+                <div class="flex flex-col">
+                    <label for="{{ form.title.vars.id }}" class="text-xl text-gray-700">
+                        Title
+                    </label>
+                    {{ form_widget(form.title, {'attr': {'class': 'form-input rounded mb-3 indent-1'}}) }}
+                </div>
+
+                <div class="flex flex-col">
+                    <label for="{{ form.content.vars.id }}" class="text-xl text-gray-700">
+                        Content
+                    </label>
+                    {{ form_widget(form.content, {'attr': {'class': 'form-input rounded mb-3 indent-1'}}) }}
+                </div>
+
+                <div class="w-full flex flex-col items-center py-3">
+                    <button type="submit" class="bg-white w-1/4 font-bold py-2 px-4 rounded flex justify-evenly items-center">
+                        <img src="{{asset('/assets/static/images/sendIcon.png')}}" alt="logo">
+                        Send
+                    </button>
+                </div>
+            </form>
+        {{ form_end(form) }}
+    </div>
+
+{% endblock %}

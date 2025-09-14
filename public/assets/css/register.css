@@ -1,0 +1,21 @@
+.green-box {
+    /* background-color: rgba(15, 169, 88, 0.75); */
+    padding: 1.75rem;
+    width: 500px;
+}
+
+.signup-title {
+    font-size: 24px;
+}
+
+.form-input {
+    text-indent: 5px;
+    height: 2rem;
+}
+
+.signup-button {
+    width: 40%;
+    display: flex;
+    justify-content: space-evenly;
+    font-size: 20px !important;
+}

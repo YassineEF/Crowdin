@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Project{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('/assets/css/register.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag/dist/css/multi-select-tag.css">
+{% endblock %}
+
+{% block body %}
+<div class="flex items-center flex-row justify-around mt-12">
+        <div class="w-1/2">
+            <img class="max-w-full" src="{{ asset('/assets/static/images/flagsV2.png') }}" alt="worldImage">
+        </div>
+        <div class="h-auto w-1/2">
+            <div class="bg-colorGreen p-7 w-3/6 rounded h-auto">
+                <p class="signup-title text-center font-bold my-3">Create Project</p>
+
+                 {# <form action="{{ path('app_register') }}" method="POST" class="auto"> #}
+                 {{ form_start(form)}}
+                    <div class="h-auto ">
+                        <div class="flex flex-col">
+                            {{ form_row(form.name_project)}}
+                        </div>
+                        <div class="flex flex-col">
+                            {{ form_row(form.language)}}
+                        </div>
+                        <div class="flex flex-col">
+                            {{ form_row(form.languages, { 'id': 'countries'}) }}
+                        </div>
+                    </div> 
+                    <div class="w-full flex flex-col items-center py-3">
+                            <button type="submit" class="w-5/12	flex justify-evenly	text-xl bg-white font-bold py-2 px-4 rounded">
+                                <img src="{{asset('/assets/static/images/sendIcon.png')}}" alt="logo">
+                                Create
+                            </button>
+                        </div>
+                {{ form_end(form) }}
+            </div>        
+        </div>
+</div>
+    <script src="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag/dist/js/multi-select-tag.js"></script>
+    <script>
+        new MultiSelectTag('countries')  // id
+    </script>
+{% endblock %}

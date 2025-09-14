@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Profile -
+	{{ user.username }}
+{% endblock %}
+
+{% block body %}
+	<div class="bg-white p-8 rounded-lg shadow-lg max-w-md mx-auto">
+		<h2 class="text-xl font-semibold pt-6 text-center">Edit Profile -
+			{{ user.username }}</h2>
+		<form method="POST" class="flex flex-col gap-4 p-4">
+			<div>
+				<label for="firstname" class="block text-xl font-medium text-gray-700">First Name:</label>
+				<input type="text" id="firstname" name="firstname" value="{{ user.firstname }}" class="mt-1 focus:ring-blue-500 focus:border-blue-500 block w-full sm:text-sm border-gray-300 rounded-md">
+			</div>
+			<div>
+				<label for="lastname" class="block text-xl font-medium text-gray-700">Last Name:</label>
+				<input type="text" id="lastname" name="lastname" value="{{ user.lastname }}" class="mt-1 focus:ring-blue-500 focus:border-blue-500 block w-full sm:text-sm border-gray-300 rounded-md">
+			</div>
+			<div>
+				<label for="email" class="block text-xl font-medium text-gray-700">Email:</label>
+				<input type="text" id="email" name="email" value="{{ user.email }}" class="mt-1 focus:ring-blue-500 focus:border-blue-500 block w-full sm:text-sm border-gray-300 rounded-md">
+			</div>
+			<div>
+				<label for="description" class="block text-xl font-medium text-gray-700">Description:</label>
+				<textarea id="description" name="description" class="mt-1 focus:ring-blue-500 focus:border-blue-500 block w-full sm:text-sm border-gray-300 rounded-md">{{ user.description }}</textarea>
+			</div>
+            <label>Select Languages:</label>
+			<div class="h-40 overflow-y-auto border border-gray-300 rounded p-2">
+				{% for language in languagesOptions %}
+					<div>
+						<input type="checkbox" name="languages[]" value="{{ language.id }}" id="language{{ language.id }}" {% if language.id in selectedLanguages %}checked{% endif %}>
+						<label for="language{{ language.getId() }}">{{ language.Language }}</label>
+					</div>
+				{% endfor %}
+			</div>
+			<div>
+				<button type="submit" class="w-full inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-500 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
+					Save Changes
+				</button>
+			</div>
+		</form>
+	</div>
+{% endblock %}

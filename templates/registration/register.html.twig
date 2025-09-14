@@ -1,0 +1,107 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Traducto
+{% endblock %}
+
+{% block stylesheets %}
+    <link rel="stylesheet" href="{{ asset('/assets/css/register.css') }}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag/dist/css/multi-select-tag.css">
+{% endblock %}
+
+{% block body %}
+	{% for flash_error in app.flashes('verify_email_error') %}
+		<div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+	{% endfor %}
+
+	<div class="lg:flex my-12 justify-center items-center">
+		<div class="flex w-full justify-center sm:w-1/2">
+			<img class="max-w-full" src="{{ asset('/assets/static/images/flagsV2.png') }}" alt="worldImage">
+		</div>
+		<div class="h-auto w-full sm:w-1/4 lg:w-1/2">
+			<div class=" bg-colorGreen p-7 w-full lg:w-3/6 rounded h-auto">
+				<p class="signup-title text-center font-bold my-3">Sign Up</p>
+
+				{{ form_errors(registrationForm) }}
+
+				{{ form_start(registrationForm) }}
+				<form action="{{ path('app_register') }}" method="POST" class="auto">
+					<div class="h-auto ">
+						<div class="flex flex-col">
+							<label for="{{ registrationForm.username.vars.id }}" class="font-medium text-gray-700">
+								Username
+							</label>
+							{{ form_widget(registrationForm.username, {'attr': {'class': 'form-input w-full rounded mb-3'}}) }}
+						</div>
+
+						<div class="flex w-full justify-between items-center">
+							<div class="flex flex-col">
+								<label for="{{ registrationForm.firstname.vars.id }}" class="font-medium text-gray-700">
+									First Name
+								</label>
+								{{ form_widget(registrationForm.firstname, {'attr': {'class': 'form-input w-full rounded mb-3'}}) }}
+							</div>
+							<div class="flex flex-col">
+								<label for="{{ registrationForm.lastname.vars.id }}" class="font-medium text-gray-700">
+									Last Name
+								</label>
+								{{ form_widget(registrationForm.lastname, {'attr': {'class': 'form-input w-full rounded mb-3'}}) }}
+							</div>
+						</div>
+
+						<div class="flex flex-col">
+							<label for="{{ registrationForm.email.vars.id }}" class="font-medium text-gray-700">
+								Email
+							</label>
+							{{ form_widget(registrationForm.email, {'attr': {'class': 'form-input w-full rounded mb-3'}}) }}
+						</div>
+
+						<div class="flex flex-col">
+							<label for="{{ registrationForm.plainPassword.first.vars.id }}" class="font-medium text-gray-700">
+								Password
+							</label>
+							{{ form_widget(registrationForm.plainPassword.first, {'attr': {'class': 'form-input w-full rounded mb-3'}}) }}
+						</div>
+
+						<div class="flex flex-col">
+							<label for="{{ registrationForm.plainPassword.second.vars.id }}" class="font-medium text-gray-700">
+								Confirm Password
+							</label>
+							{{ form_widget(registrationForm.plainPassword.second, {'attr': {'class': 'form-input w-full rounded mb-3'}}) }}
+						</div>
+
+						{% if form_errors(registrationForm.plainPassword.first) %}
+							<div class="bg-red-200 border border-red-400 text-red-700 px-4 py-2 rounded my-4" role="alert">
+								<span class="block sm:inline">{{ form_errors(registrationForm.plainPassword.first)  }}</span>
+							</div>
+						{% endif %}
+
+                            <div>
+                                {{ form_row(registrationForm.languages, { 'id': 'countries'}) }}
+                            </div>
+
+
+                                
+                            <div>
+                                <label for="{{ registrationForm.agreeTerms.vars.id }}" class="font-medium text-gray-700">
+                                    I agree to the terms and conditions
+                                </label>
+                                {{ form_widget(registrationForm.agreeTerms) }}
+                            </div>                    
+                        </div>
+                        <div class="w-full flex flex-col items-center py-3">
+                            <button type="submit" class="signup-button bg-white font-bold py-2 px-4 rounded">
+                                <img src="{{asset('/assets/static/images/sendIcon.png')}}" alt="logo">
+                                Sign Up
+                            </button>
+                        </div>
+                    {{ form_end(registrationForm) }}
+                </form>
+            </div>
+        </div>
+    </div>
+    {#  #}
+    <script src="https://cdn.jsdelivr.net/gh/habibmhamadi/multi-select-tag/dist/js/multi-select-tag.js"></script>
+    <script>
+        new MultiSelectTag('countries')  // id
+    </script>
+{% endblock %}
